@@ -3438,11 +3438,6 @@ public class DeclarativeRecipesTest implements RewriteTest {
                       <artifactId>commons-compress-api</artifactId>
                       <version>%s</version>
                     </dependency>
-                    <dependency>
-                      <groupId>org.apache.commons</groupId>
-                      <artifactId>commons-lang3</artifactId>
-                      <version>3.17.0</version>
-                    </dependency>
                   </dependencies>
                   <repositories>
                     <repository>

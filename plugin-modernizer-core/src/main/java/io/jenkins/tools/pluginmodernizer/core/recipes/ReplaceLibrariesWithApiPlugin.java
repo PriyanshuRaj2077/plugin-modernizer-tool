@@ -88,7 +88,7 @@ public class ReplaceLibrariesWithApiPlugin extends Recipe {
             public Xml visitTag(Xml.Tag tag, ExecutionContext ctx) {
                 if (isDependencyTag()) {
                     ResolvedDependency dependency = findDependency(tag);
-                    if (dependency != null && !isApiPlugin(dependency)) {
+                    if (dependency != null && !isApiPlugin(dependency) && !isJenkinsApiPlugin(dependency)) {
                         for (Library replaced : replaces) {
                             String groupId = replaced.groupId;
                             String artifactId = replaced.artifactId;
@@ -118,6 +118,14 @@ public class ReplaceLibrariesWithApiPlugin extends Recipe {
             private boolean isApiPlugin(ResolvedDependency dependency) {
                 return pluginGroupId.equals(dependency.getGroupId())
                         && pluginArtifactId.equals(dependency.getArtifactId());
+            }
+
+            private boolean isJenkinsApiPlugin(ResolvedDependency dependency) {
+                String groupId = dependency.getGroupId();
+                String artifactId = dependency.getArtifactId();
+                return ("io.jenkins.plugins".equals(groupId) || "org.jenkins-ci.plugins".equals(groupId))
+                        && artifactId != null
+                        && artifactId.endsWith("-api");
             }
         };
     }
